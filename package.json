@@ -1,5 +1,5 @@
 {
-  "name": "oh-my-mermaid",
+  "name": "code-mermaid",
   "version": "0.2.0",
   "description": "Architecture mirror for vibe coding — CLI + programmatic API",
   "type": "module",
@@ -20,13 +20,13 @@
     ".claude-plugin/",
     "LICENSE"
   ],
-  "homepage": "https://github.com/oh-my-mermaid/oh-my-mermaid",
+  "homepage": "https://github.com/code-mermaid/code-mermaid",
   "bugs": {
-    "url": "https://github.com/oh-my-mermaid/oh-my-mermaid/issues"
+    "url": "https://github.com/code-mermaid/code-mermaid/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/oh-my-mermaid/oh-my-mermaid.git"
+    "url": "git+https://github.com/code-mermaid/code-mermaid.git"
   },
   "keywords": [
     "mermaid",

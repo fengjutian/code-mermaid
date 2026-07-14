@@ -6,10 +6,10 @@
   <img src="./docs/logo.jpg" alt="omm logo" width="80"/>
 </p>
 
-<h1 align="center">Oh-my-mermaid</h1>
+<h1 align="center">code-mermaid</h1>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/oh-my-mermaid"><img src="https://img.shields.io/npm/v/oh-my-mermaid" alt="npm version"/></a>
+  <a href="https://www.npmjs.com/package/code-mermaid"><img src="https://img.shields.io/npm/v/code-mermaid" alt="npm version"/></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"/></a>
 </p>
 
@@ -26,7 +26,7 @@
 ### AI 코딩 도구로
 
 ```bash
-npm install -g oh-my-mermaid && omm setup
+npm install -g code-mermaid && omm setup
 ```
 
 AI 코딩 도구를 열고 `/omm-scan` 스킬을 실행:
@@ -38,7 +38,7 @@ AI 코딩 도구를 열고 `/omm-scan` 스킬을 실행:
 ### DeepSeek 내장 AI로
 
 ```bash
-npm install -g oh-my-mermaid
+npm install -g code-mermaid
 export DEEPSEEK_API_KEY=sk-xxx       # macOS / Linux
 # Windows PowerShell:
 # $env:DEEPSEEK_API_KEY = "sk-xxx"
@@ -106,6 +106,17 @@ omm update                         # 최신 버전으로 업데이트
 ```
 
 전체 명령어는 `omm help`를 참고하세요.
+
+## 프로그래밍 API
+
+`code-mermaid`를 라이브러리로 import — 프로젝트 스캔, `.omm/` 파일 읽기/쓰기, 다이어그램 검증. 자세한 내용은 [API 문서](./docs/API.md)를 참고하세요.
+
+```ts
+import { scanProject, readNodeField, writeNodeField } from 'code-mermaid';
+
+await scanProject({ cwd: './project', apiKey: 'sk-xxx' });
+const desc = readNodeField('overall-architecture', [], 'description');
+```
 
 ## 스킬
 
@@ -176,8 +187,8 @@ omm scan --model deepseek-reasoner   # 특정 모델 사용
 ## 개발 & 기여
 
 ```bash
-git clone https://github.com/oh-my-mermaid/oh-my-mermaid.git
-cd oh-my-mermaid
+git clone https://github.com/code-mermaid/code-mermaid.git
+cd code-mermaid
 npm install && npm run build
 npm test
 ```

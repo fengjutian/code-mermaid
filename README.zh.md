@@ -6,10 +6,10 @@
   <img src="./docs/logo.jpg" alt="omm logo" width="80"/>
 </p>
 
-<h1 align="center">Oh-my-mermaid</h1>
+<h1 align="center">code-mermaid</h1>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/oh-my-mermaid"><img src="https://img.shields.io/npm/v/oh-my-mermaid" alt="npm version"/></a>
+  <a href="https://www.npmjs.com/package/code-mermaid"><img src="https://img.shields.io/npm/v/code-mermaid" alt="npm version"/></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"/></a>
 </p>
 
@@ -26,7 +26,7 @@
 ### 使用 AI 编程工具
 
 ```bash
-npm install -g oh-my-mermaid && omm setup
+npm install -g code-mermaid && omm setup
 ```
 
 打开你的 AI 编码工具，使用 `/omm-scan` 技能：
@@ -38,7 +38,7 @@ npm install -g oh-my-mermaid && omm setup
 ### 使用 DeepSeek（内置 AI）
 
 ```bash
-npm install -g oh-my-mermaid
+npm install -g code-mermaid
 export DEEPSEEK_API_KEY=sk-xxx       # macOS / Linux
 # Windows PowerShell:
 # $env:DEEPSEEK_API_KEY = "sk-xxx"
@@ -106,6 +106,17 @@ omm update                         # 更新到最新版本
 ```
 
 完整命令列表请运行 `omm help`。
+
+## 编程接口
+
+将 `code-mermaid` 作为库导入 — 扫描项目、读写 `.omm/` 文件、验证图表。详见 [API 参考](./docs/API.md)。
+
+```ts
+import { scanProject, readNodeField, writeNodeField } from 'code-mermaid';
+
+await scanProject({ cwd: './project', apiKey: 'sk-xxx' });
+const desc = readNodeField('overall-architecture', [], 'description');
+```
 
 ## 技能
 
@@ -176,8 +187,8 @@ omm scan --model deepseek-reasoner   # 使用指定模型
 ## 开发 & 贡献
 
 ```bash
-git clone https://github.com/oh-my-mermaid/oh-my-mermaid.git
-cd oh-my-mermaid
+git clone https://github.com/code-mermaid/code-mermaid.git
+cd code-mermaid
 npm install && npm run build
 npm test
 ```

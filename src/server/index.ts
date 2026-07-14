@@ -68,6 +68,6 @@ export function startServer(port: number): void {
   });
 
   server.listen(port, () => {
-    process.stderr.write(`oh-my-mermaid viewer running at http://localhost:${port}\n`);
+    process.stderr.write(`code-mermaid viewer running at http://localhost:${port}\n`);
   });
 }

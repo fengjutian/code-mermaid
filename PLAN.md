@@ -1,4 +1,4 @@
-# oh-my-mermaid (omm) — Implementation Plan
+# code-mermaid (omm) — Implementation Plan
 
 ## Context
 
@@ -88,7 +88,7 @@ MERMAID
 ## 프로젝트 파일 구조
 
 ```
-c-mermaid/oh-my-mermaid/
+c-mermaid/code-mermaid/
 ├── package.json
 ├── tsconfig.json
 ├── tsup.config.ts
@@ -175,7 +175,7 @@ argument-hint: [topic]
 
 ```
 ┌─────────────────────────────────────────────┐
-│  oh-my-mermaid                       [dark] │
+│  code-mermaid                       [dark] │
 ├──────────┬──────────────────────────────────┤
 │ Classes  │                                  │
 │          │  ┌────────────────────────────┐  │
@@ -378,7 +378,7 @@ omm diff <class>              # 현재 vs 이전 버전 diff (터미널 텍스�
 
 ### Step 8: 배포 준비
 - `npm pack`으로 tarball 생성 → 로컬 설치 테스트
-- `npx oh-my-mermaid init` 동작 확인
+- `npx code-mermaid init` 동작 확인
 - skill 자동 복사 경로 검증 (dist/ 기준 상대 경로)
 - npm publish
 
@@ -401,7 +401,7 @@ omm diff <class>              # 현재 vs 이전 버전 diff (터미널 텍스�
 
 ```json
 {
-  "name": "oh-my-mermaid",
+  "name": "code-mermaid",
   "version": "0.1.0",
   "description": "Architecture mirror for vibe coding — CLI + Claude Code skills",
   "bin": { "omm": "./dist/cli.js" },
@@ -444,9 +444,9 @@ export default defineConfig({
 
 | 방식 | 명령어 | 용도 |
 |------|--------|------|
-| **글로벌 설치** | `npm install -g oh-my-mermaid` | 일반 사용자 |
-| **npx 일회성** | `npx oh-my-mermaid init` | 빠른 체험 |
-| **프로젝트 dev** | `npm install -D oh-my-mermaid` | CI/CD 통합 |
+| **글로벌 설치** | `npm install -g code-mermaid` | 일반 사용자 |
+| **npx 일회성** | `npx code-mermaid init` | 빠른 체험 |
+| **프로젝트 dev** | `npm install -D code-mermaid` | CI/CD 통합 |
 
 ### 번들링 고려사항
 
@@ -494,7 +494,7 @@ npm version patch                 # 버전 범프
 npm publish                       # npm 레지스트리에 배포
 
 # 사용자 설치
-npm install -g oh-my-mermaid
+npm install -g code-mermaid
 omm init
 ```
 
@@ -504,7 +504,7 @@ omm init
 // 사용자 프로젝트의 package.json
 {
   "devDependencies": {
-    "oh-my-mermaid": "^0.1.0"
+    "code-mermaid": "^0.1.0"
   },
   "scripts": {
     "arch:check": "omm status",
@@ -516,7 +516,7 @@ omm init
 ```yaml
 # GitHub Actions 예시 — PR에서 아키텍처 변경 체크
 - name: Check architecture freshness
-  run: npx oh-my-mermaid status
+  run: npx code-mermaid status
 ```
 
 ### 버전 관리 전략
@@ -531,7 +531,7 @@ omm init
 
 ## Context
 
-oh-my-mermaid CLI는 오픈소스로 유지. 클라우드 서비스로 BM화하여 수익 모델 구축.
+code-mermaid CLI는 오픈소스로 유지. 클라우드 서비스로 BM화하여 수익 모델 구축.
 첫 MVP: `omm push` → Supabase에 업로드 → 공유 가능한 URL로 아키텍처 다이어그램 제공.
 
 ## BM 구조
@@ -767,7 +767,7 @@ cloud/
 3. **웹 뷰어 테스트**: `omm serve` → localhost:3000 접속 → 다이어그램 렌더링 확인
 4. **실시간 갱신 테스트**: `omm serve` 실행 중 → 다른 터미널에서 `omm <class> diagram ...` → 브라우저 자동 갱신 확인
 5. **E2E 시나리오**: `omm init` → `/omm-scan` → `omm serve` → 브라우저에서 아키텍처 확인
-6. **배포 테스트**: `npm pack` → 로컬 tarball 설치 → `npx oh-my-mermaid init` 동작 확인
+6. **배포 테스트**: `npm pack` → 로컬 tarball 설치 → `npx code-mermaid init` 동작 확인
 7. **Skill 설치 테스트**: `omm init` → `.claude/skills/omm-init/SKILL.md` 존재 확인
 8. **Diff 테스트**: diagram 두 번 쓰기 → `omm diff <class>` → 변경사항 출력 확인
 9. **Refs 테스트**: `@class-name` 노드 포함 diagram 생성 → `omm refs <class>` → 참조 관계 출력 확인

@@ -28,7 +28,7 @@ const GLOBAL_COMMANDS = ['init', 'setup', 'update', 'list', 'show', 'delete', 's
 
 function printHelp(): void {
   const help = `
-oh-my-mermaid (omm) — Architecture mirror for vibe coding
+code-mermaid (omm) — Architecture mirror for vibe coding
 
 Usage:
   omm init                          Initialize .omm/ directory (usually not needed)

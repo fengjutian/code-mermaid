@@ -6,10 +6,10 @@
   <img src="./docs/logo.jpg" alt="omm logo" width="80"/>
 </p>
 
-<h1 align="center">Oh-my-mermaid</h1>
+<h1 align="center">code-mermaid</h1>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/oh-my-mermaid"><img src="https://img.shields.io/npm/v/oh-my-mermaid" alt="npm version"/></a>
+  <a href="https://www.npmjs.com/package/code-mermaid"><img src="https://img.shields.io/npm/v/code-mermaid" alt="npm version"/></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"/></a>
 </p>
 
@@ -26,7 +26,7 @@
 ### AIコーディングツールで
 
 ```bash
-npm install -g oh-my-mermaid && omm setup
+npm install -g code-mermaid && omm setup
 ```
 
 AIコーディングツールを開き、`/omm-scan`スキルを実行：
@@ -38,7 +38,7 @@ AIコーディングツールを開き、`/omm-scan`スキルを実行：
 ### DeepSeek内蔵AIで
 
 ```bash
-npm install -g oh-my-mermaid
+npm install -g code-mermaid
 export DEEPSEEK_API_KEY=sk-xxx       # macOS / Linux
 # Windows PowerShell:
 # $env:DEEPSEEK_API_KEY = "sk-xxx"
@@ -106,6 +106,17 @@ omm update                         # 最新バージョンに更新
 ```
 
 完全なコマンドリストは`omm help`を参照してください。
+
+## プログラマティックAPI
+
+`code-mermaid`をライブラリとしてインポート — プロジェクトのスキャン、`.omm/`ファイルの読み書き、ダイアグラムの検証。詳細は[APIリファレンス](./docs/API.md)をご覧ください。
+
+```ts
+import { scanProject, readNodeField, writeNodeField } from 'code-mermaid';
+
+await scanProject({ cwd: './project', apiKey: 'sk-xxx' });
+const desc = readNodeField('overall-architecture', [], 'description');
+```
 
 ## スキル
 
@@ -176,8 +187,8 @@ omm scan --model deepseek-reasoner   # 特定のモデルを使用
 ## 開発 & 貢献
 
 ```bash
-git clone https://github.com/oh-my-mermaid/oh-my-mermaid.git
-cd oh-my-mermaid
+git clone https://github.com/code-mermaid/code-mermaid.git
+cd code-mermaid
 npm install && npm run build
 npm test
 ```

@@ -147,7 +147,7 @@ function formatTree(cwd: string, maxDepth: number): string {
 // ── system prompt ──────────────────────────────────────────────────
 
 function buildSystemPrompt(language: string): string {
-  return `You are an architecture analyzer for "oh-my-mermaid" (omm). Analyze the given codebase and produce architecture documentation as structured JSON.
+  return `You are an architecture analyzer for "code-mermaid" (omm). Analyze the given codebase and produce architecture documentation as structured JSON.
 
 ## Perspective Catalog
 
@@ -335,7 +335,7 @@ function countElements(el: ElementPlan): number {
  *
  * @example
  * ```ts
- * import { scanProject } from 'oh-my-mermaid';
+ * import { scanProject } from 'code-mermaid';
  * const result = await scanProject({
  *   cwd: '/path/to/project',
  *   apiKey: 'sk-xxx',

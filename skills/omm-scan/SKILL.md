@@ -16,10 +16,10 @@ Analyze the codebase and generate `.omm/` architecture documentation using **per
 ## Prerequisites
 
 ```bash
-command -v omm || npm install -g oh-my-mermaid
+command -v omm || npm install -g code-mermaid
 ```
 
-If the install fails, tell the user: "Please run `npm install -g oh-my-mermaid` in your terminal, then try again."
+If the install fails, tell the user: "Please run `npm install -g code-mermaid` in your terminal, then try again."
 
 ---
 

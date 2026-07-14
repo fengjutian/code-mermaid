@@ -1,24 +1,24 @@
 ---
 name: omm-push
-description: Push architecture docs to oh-my-mermaid cloud. Handles login, link, and push workflow with error guidance. Use when the user says "omm push", "push to cloud", "deploy architecture", or "share architecture".
+description: Push architecture docs to code-mermaid cloud. Handles login, link, and push workflow with error guidance. Use when the user says "omm push", "push to cloud", "deploy architecture", or "share architecture".
 ---
 
 # omm-push — Cloud Push Workflow
 
 ## Purpose
 
-Automate the full workflow of pushing .omm/ architecture docs to the oh-my-mermaid cloud service.
+Automate the full workflow of pushing .omm/ architecture docs to the code-mermaid cloud service.
 
 ## Prerequisites
 
 Ensure the `omm` CLI is available:
 
 ```bash
-command -v omm || npm install -g oh-my-mermaid
+command -v omm || npm install -g code-mermaid
 ```
 
 If the install command fails (permission denied), tell the user:
-"Please run `npm install -g oh-my-mermaid` in your terminal, then try again."
+"Please run `npm install -g code-mermaid` in your terminal, then try again."
 
 ## Workflow
 

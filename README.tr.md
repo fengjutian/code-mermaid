@@ -6,10 +6,10 @@
   <img src="./docs/logo.jpg" alt="omm logo" width="80"/>
 </p>
 
-<h1 align="center">Oh-my-mermaid</h1>
+<h1 align="center">code-mermaid</h1>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/oh-my-mermaid"><img src="https://img.shields.io/npm/v/oh-my-mermaid" alt="npm version"/></a>
+  <a href="https://www.npmjs.com/package/code-mermaid"><img src="https://img.shields.io/npm/v/code-mermaid" alt="npm version"/></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"/></a>
 </p>
 
@@ -26,7 +26,7 @@
 Aşağıdaki komutu terminale yapıştırın:
 
 ```bash
-npm install -g oh-my-mermaid && omm setup
+npm install -g code-mermaid && omm setup
 ```
 
 Ardından kullandığınız AI kodlama aracını açın ve `/omm-scan` yeteneğini çalıştırın:
@@ -126,8 +126,8 @@ Bkz. [docs/ROADMAP.md](./docs/ROADMAP.md).
 ## Geliştirme ve Katkı
 
 ```bash
-git clone https://github.com/oh-my-mermaid/oh-my-mermaid.git
-cd oh-my-mermaid
+git clone https://github.com/code-mermaid/code-mermaid.git
+cd code-mermaid
 npm install && npm run build
 npm test
 ```
