@@ -23,7 +23,7 @@
 
 ## 빠른 시작
 
-터미널에 붙여넣기:
+### AI 코딩 도구로
 
 ```bash
 npm install -g oh-my-mermaid && omm setup
@@ -33,6 +33,16 @@ AI 코딩 도구를 열고 `/omm-scan` 스킬을 실행:
 
 ```
 /omm-scan
+```
+
+### DeepSeek 내장 AI로
+
+```bash
+npm install -g oh-my-mermaid
+export DEEPSEEK_API_KEY=sk-xxx       # macOS / Linux
+# Windows PowerShell:
+# $env:DEEPSEEK_API_KEY = "sk-xxx"
+omm scan
 ```
 
 끝. 결과 보기:
@@ -52,7 +62,14 @@ omm view
 
 ## 작동 방식
 
-AI가 코드베이스를 분석하고 **관점(perspective)** 을 생성합니다 — 아키텍처를 바라보는 다양한 렌즈(구조, 데이터 흐름, 외부 연동 등). 각 관점에는 Mermaid 다이어그램과 문서 필드가 포함됩니다.
+아키텍처 문서를 생성하는 **두 가지 방법**:
+
+| 방식 | 설명 | 적합한 경우 |
+| --- | --- | --- |
+| AI 도구 스킬 (`/omm-scan`) | AI 코딩 도구(Claude Code, Cursor 등)가 코드베이스를 분석 | 도구 접근이 가능한 심층 대화형 분석 |
+| 내장 DeepSeek (`omm scan`) | omm이 DeepSeek API를 직접 호출 — AI 도구 불필요 | 빠른 스캔, CI/CD, 모든 터미널 |
+
+두 방식 모두 동일한 `.omm/` 결과를 생성합니다: **관점(perspective)** — 아키텍처를 바라보는 다양한 렌즈(구조, 데이터 흐름, 외부 연동 등). 각 관점에는 Mermaid 다이어그램과 문서 필드가 포함됩니다.
 
 모든 노드는 **재귀적으로 분석**됩니다. 복잡한 노드는 자체 다이어그램을 가진 중첩 자식 element가 됩니다. 단순한 노드는 리프로 남습니다. 파일시스템이 트리를 직접 반영합니다:
 
@@ -80,9 +97,11 @@ AI가 코드베이스를 분석하고 **관점(perspective)** 을 생성합니�
 ## CLI
 
 ```bash
+omm scan                           # DeepSeek으로 스캔 (내장 AI)
 omm setup                          # AI 도구에 스킬 등록
 omm view                           # 인터랙티브 뷰어 열기
 omm config language ko             # 콘텐츠 언어 설정
+omm config deepseek.apiKey sk-xxx  # DeepSeek API 키 설정
 omm update                         # 최신 버전으로 업데이트
 ```
 
@@ -107,6 +126,37 @@ omm login && omm link && omm push
 
 기본적으로 비공개입니다. 팀과 공유하거나, [이 예시](https://ohmymermaid.com/share/c47e20a7063c231760361ed9cb9ec4b6)처럼 공개할 수 있습니다.
 
+## 내장 DeepSeek 지원
+
+`omm scan`은 DeepSeek API를 호출하여 코드베이스를 분석하고 `.omm/` 문서를 생성합니다 — AI 코딩 도구가 필요하지 않습니다.
+
+### 설정
+
+```bash
+# API 키 설정 (하나 선택)
+export DEEPSEEK_API_KEY=sk-xxx           # macOS / Linux
+$env:DEEPSEEK_API_KEY = "sk-xxx"         # Windows PowerShell
+omm config deepseek.apiKey sk-xxx        # 프로젝트 설정 (모든 플랫폼)
+
+# 선택 사항: 모델 및 엔드포인트 설정
+omm config deepseek.model deepseek-chat
+omm config deepseek.baseUrl https://api.deepseek.com/v1
+```
+
+### 사용법
+
+```bash
+omm scan                  # 전체 프로젝트 스캔
+omm scan --model deepseek-reasoner   # 특정 모델 사용
+```
+
+`omm scan`은 프로젝트 구조를 수집하여 DeepSeek에 전송하고, 모든 관점, 다이어그램, 설명을 `.omm/`에 기록합니다. `omm view`로 결과를 확인하세요.
+
+### 요구사항
+
+- Node.js >= 18
+- DeepSeek API 키 ([여기서 발급](https://platform.deepseek.com/api_keys))
+
 ## 지원 AI 도구
 
 | 플랫폼 | 설정 |
@@ -130,6 +180,13 @@ git clone https://github.com/oh-my-mermaid/oh-my-mermaid.git
 cd oh-my-mermaid
 npm install && npm run build
 npm test
+```
+
+로컬 빌드를 테스트하려면 `npm link`를 사용하세요 (전역 `omm`을 로컬 버전으로 교체):
+
+```bash
+npm link
+omm scan
 ```
 
 이슈와 PR을 환영합니다. [Conventional Commits](https://www.conventionalcommits.org/)를 사용해주세요.

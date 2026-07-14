@@ -23,7 +23,7 @@
 
 ## クイックスタート
 
-ターミナルに貼り付けてください：
+### AIコーディングツールで
 
 ```bash
 npm install -g oh-my-mermaid && omm setup
@@ -33,6 +33,16 @@ AIコーディングツールを開き、`/omm-scan`スキルを実行：
 
 ```
 /omm-scan
+```
+
+### DeepSeek内蔵AIで
+
+```bash
+npm install -g oh-my-mermaid
+export DEEPSEEK_API_KEY=sk-xxx       # macOS / Linux
+# Windows PowerShell:
+# $env:DEEPSEEK_API_KEY = "sk-xxx"
+omm scan
 ```
 
 以上です。結果を表示：
@@ -52,7 +62,14 @@ omm view
 
 ## 仕組み
 
-AIがコードベースを分析し、**パースペクティブ**を生成します — アーキテクチャを見るための様々なレンズ（構造、データフロー、外部連携など）。各パースペクティブにはMermaidダイアグラムとドキュメントフィールドが含まれます。
+アーキテクチャドキュメントを生成する**2つの方法**：
+
+| 方法 | 説明 | 最適なケース |
+| --- | --- | --- |
+| AIツールスキル (`/omm-scan`) | AIコーディングツール（Claude Code、Cursor等）がコードベースを分析 | ツールアクセスによる深い対話型分析 |
+| 内蔵DeepSeek (`omm scan`) | ommがDeepSeek APIを直接呼び出す — AIツール不要 | クイックスキャン、CI/CD、あらゆる端末 |
+
+両方とも同じ`.omm/`出力を生成します：**パースペクティブ** — アーキテクチャを見るための様々なレンズ（構造、データフロー、外部連携など）。各パースペクティブにはMermaidダイアグラムとドキュメントフィールドが含まれます。
 
 すべてのノードが**再帰的に分析**されます。複雑なノードは独自のダイアグラムを持つネストされた子エレメントになります。シンプルなノードはリーフとして残ります。ファイルシステムがツリーを直接反映します：
 
@@ -80,9 +97,11 @@ AIがコードベースを分析し、**パースペクティブ**を生成し�
 ## CLI
 
 ```bash
+omm scan                           # DeepSeekでスキャン（内蔵AI）
 omm setup                          # AIツールにスキルを登録
 omm view                           # インタラクティブビューアを開く
 omm config language ja             # コンテンツ言語を設定
+omm config deepseek.apiKey sk-xxx  # DeepSeek APIキーを設定
 omm update                         # 最新バージョンに更新
 ```
 
@@ -107,6 +126,37 @@ omm login && omm link && omm push
 
 デフォルトではプライベートです。チームと共有したり、[この例](https://ohmymermaid.com/share/c47e20a7063c231760361ed9cb9ec4b6)のように公開できます。
 
+## 内蔵DeepSeekサポート
+
+`omm scan`はDeepSeek APIを呼び出してコードベースを分析し、`.omm/`ドキュメントを生成します — AIコーディングツールは不要です。
+
+### セットアップ
+
+```bash
+# APIキーを設定（どちらか一つ）
+export DEEPSEEK_API_KEY=sk-xxx           # macOS / Linux
+$env:DEEPSEEK_API_KEY = "sk-xxx"         # Windows PowerShell
+omm config deepseek.apiKey sk-xxx        # プロジェクト設定（全プラットフォーム）
+
+# オプション: モデルとエンドポイントを設定
+omm config deepseek.model deepseek-chat
+omm config deepseek.baseUrl https://api.deepseek.com/v1
+```
+
+### 使い方
+
+```bash
+omm scan                  # プロジェクト全体をスキャン
+omm scan --model deepseek-reasoner   # 特定のモデルを使用
+```
+
+`omm scan`はプロジェクト構造を収集してDeepSeekに送信し、すべてのパースペクティブ、ダイアグラム、説明を`.omm/`に書き込みます。`omm view`で結果を確認してください。
+
+### 要件
+
+- Node.js >= 18
+- DeepSeek APIキー（[こちらから取得](https://platform.deepseek.com/api_keys)）
+
 ## 対応AIツール
 
 | プラットフォーム | セットアップ |
@@ -130,6 +180,13 @@ git clone https://github.com/oh-my-mermaid/oh-my-mermaid.git
 cd oh-my-mermaid
 npm install && npm run build
 npm test
+```
+
+ローカルビルドをテストするには `npm link` を使用してください（グローバルの `omm` をローカルバージョンに置き換えます）:
+
+```bash
+npm link
+omm scan
 ```
 
 IssueとPRを歓迎します。[Conventional Commits](https://www.conventionalcommits.org/)を使用してください。

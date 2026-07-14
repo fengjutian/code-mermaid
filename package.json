@@ -1,13 +1,19 @@
 {
   "name": "oh-my-mermaid",
   "version": "0.2.0",
-  "description": "Architecture mirror for vibe coding — CLI + Claude Code skills",
+  "description": "Architecture mirror for vibe coding — CLI + programmatic API",
   "type": "module",
   "bin": {
     "omm": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
   "files": [
     "dist/",
     "skills/",
@@ -27,7 +33,9 @@
     "architecture",
     "diagram",
     "claude-code",
-    "vibe-coding"
+    "vibe-coding",
+    "deepseek",
+    "ai"
   ],
   "engines": {
     "node": ">=18"

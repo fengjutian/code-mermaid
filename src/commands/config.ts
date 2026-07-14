@@ -15,7 +15,7 @@ import type { OmmConfig } from '../types.js';
 
 const CONFIG_FILE = 'config.yaml';
 
-function readConfig(cwd?: string): OmmConfig {
+export function readConfig(cwd?: string): OmmConfig {
   const filePath = path.join(getOmmDir(cwd), CONFIG_FILE);
   if (!fs.existsSync(filePath)) return { version: '0.1.0' };
   return YAML.parse(fs.readFileSync(filePath, 'utf-8')) as OmmConfig;

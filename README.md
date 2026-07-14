@@ -21,7 +21,7 @@
 
 ## Quick Start
 
-Paste this in your terminal:
+### With your AI coding tool
 
 ```bash
 npm install -g oh-my-mermaid && omm setup
@@ -31,6 +31,16 @@ Then open your AI coding tool and use the `/omm-scan` skill:
 
 ```
 /omm-scan
+```
+
+### With DeepSeek (built-in AI)
+
+```bash
+npm install -g oh-my-mermaid
+export DEEPSEEK_API_KEY=sk-xxx       # macOS / Linux
+# or on Windows PowerShell:
+# $env:DEEPSEEK_API_KEY = "sk-xxx"
+omm scan
 ```
 
 That's it. View the result:
@@ -50,7 +60,14 @@ omm view
 
 ## How It Works
 
-Your AI analyzes the codebase and generates **perspectives** — different lenses on your architecture (structure, data flow, integrations...). Each perspective contains a Mermaid diagram and documentation fields.
+**Two ways** to generate architecture docs:
+
+| Approach | How | Best for |
+| --- | --- | --- |
+| AI tool skills (`/omm-scan`) | Your AI coding tool (Claude Code, Cursor, etc.) analyzes the codebase | Deep, interactive analysis with tool access |
+| Built-in DeepSeek (`omm scan`) | omm calls DeepSeek API directly — no AI tool needed | Quick scans, CI/CD, any terminal |
+
+Both produce the same `.omm/` output: **perspectives** — different lenses on your architecture (structure, data flow, integrations...). Each perspective contains a Mermaid diagram and documentation fields.
 
 Every node gets **recursively analyzed**. Complex nodes become nested child elements with their own diagrams. Simple ones stay as leaves. The filesystem reflects the tree:
 
@@ -78,9 +95,11 @@ Each element carries up to 7 fields: `description`, `diagram`, `context`, `const
 ## CLI
 
 ```bash
+omm scan                           # Scan with DeepSeek (built-in AI)
 omm setup                          # Register skills with your AI tools
 omm view                           # Open interactive viewer
 omm config language ko             # Set content language
+omm config deepseek.apiKey sk-xxx  # Set DeepSeek API key
 omm update                         # Update to latest version
 ```
 
@@ -105,6 +124,37 @@ omm login && omm link && omm push
 
 It's private by default. Share with your team, or make it public like [this example](https://ohmymermaid.com/share/c47e20a7063c231760361ed9cb9ec4b6).
 
+## Built-in DeepSeek Support
+
+`omm scan` calls the DeepSeek API to analyze your codebase and generate `.omm/` docs — no AI coding tool required.
+
+### Setup
+
+```bash
+# Set your API key (pick one)
+export DEEPSEEK_API_KEY=sk-xxx           # macOS / Linux
+$env:DEEPSEEK_API_KEY = "sk-xxx"         # Windows PowerShell
+omm config deepseek.apiKey sk-xxx        # project config (all platforms)
+
+# Optional: configure model and endpoint
+omm config deepseek.model deepseek-chat
+omm config deepseek.baseUrl https://api.deepseek.com/v1
+```
+
+### Usage
+
+```bash
+omm scan                  # scan entire project
+omm scan --model deepseek-reasoner   # use a specific model
+```
+
+`omm scan` gathers your project structure, sends it to DeepSeek, and writes all perspectives, diagrams, and descriptions to `.omm/`. Run `omm view` to see the result.
+
+### Requirements
+
+- Node.js >= 18
+- DeepSeek API key ([get one here](https://platform.deepseek.com/api_keys))
+
 ## Supported AI Tools
 
 | Platform | Setup |
@@ -128,6 +178,13 @@ git clone https://github.com/oh-my-mermaid/oh-my-mermaid.git
 cd oh-my-mermaid
 npm install && npm run build
 npm test
+```
+
+To test a local build, use `npm link` (replaces the global `omm` with your local version):
+
+```bash
+npm link
+omm scan
 ```
 
 Issues and PRs welcome. Use [Conventional Commits](https://www.conventionalcommits.org/).

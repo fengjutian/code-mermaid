@@ -4,5 +4,9 @@ export { listPerspectives, listNodes, readNodeField, writeNodeField, showNode, n
 export { diffMermaid, parseMermaid, formatDiff } from './lib/diff.js';
 export { extractRefs, getIncomingRefs, getOutgoingRefs, buildRefGraph } from './lib/refs.js';
 export { validateDiagram, VALID_CLASSDEF_NAMES, CLASSDEF_PALETTE } from './lib/validate.js';
+export { scanProject, parseScanPlan } from './lib/scan.js';
+export { chat, chatWithRetry } from './lib/ai.js';
 export { VALID_FIELDS, FIELD_FILES } from './types.js';
-export type { Field, ClassMeta, ClassData, DiffResult, RefEntry, OmmConfig, ValidationIssue, ValidationResult, NodeKind } from './types.js';
+export type { Field, ClassMeta, ClassData, DiffResult, RefEntry, OmmConfig, DeepSeekConfig, ValidationIssue, ValidationResult, NodeKind } from './types.js';
+export type { ScanPlan, PerspectivePlan, ElementPlan, ScanOptions, ScanResult } from './lib/scan.js';
+export type { ChatMessage, ChatOptions } from './lib/ai.js';

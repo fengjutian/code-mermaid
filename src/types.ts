@@ -43,6 +43,13 @@ export interface OmmConfig {
   version: string;
   theme?: string;
   language?: string;
+  deepseek?: DeepSeekConfig;
+}
+
+export interface DeepSeekConfig {
+  apiKey?: string;
+  model?: string;
+  baseUrl?: string;
 }
 
 export interface DiffResult {

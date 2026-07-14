@@ -22,8 +22,9 @@ import { commandValidate } from './commands/validate.js';
 import { commandTree } from './commands/tree.js';
 import { commandRead, commandWrite } from './commands/read-write.js';
 import { commandConfig } from './commands/config.js';
+import { commandScan } from './commands/scan.js';
 
-const GLOBAL_COMMANDS = ['init', 'setup', 'update', 'list', 'show', 'delete', 'status', 'diff', 'refs', 'validate', 'view', 'login', 'logout', 'push', 'pull', 'link', 'share', 'org', 'read', 'write', 'tree', 'config', 'help'];
+const GLOBAL_COMMANDS = ['init', 'setup', 'update', 'list', 'show', 'delete', 'status', 'diff', 'refs', 'validate', 'view', 'login', 'logout', 'push', 'pull', 'link', 'share', 'org', 'read', 'write', 'tree', 'config', 'scan', 'help'];
 
 function printHelp(): void {
   const help = `
@@ -46,6 +47,8 @@ Usage:
   omm refs <path>                   Show elements that reference this element
   omm validate [path]               Validate diagram(s) for syntax and conventions
   omm view [--port <port>]         Start web viewer (default: 3000)
+  omm config <key> [value]             Get/set config (language, deepseek.*)
+  omm scan [--model <name>]             Scan codebase with DeepSeek and generate .omm/
 
 Cloud:
   omm login                         Log in to omm.dev
@@ -105,6 +108,10 @@ async function main(): Promise<void> {
 
     case 'config':
       commandConfig(args.slice(1));
+      return;
+
+    case 'scan':
+      await commandScan(args.slice(1));
       return;
 
     case 'read':
